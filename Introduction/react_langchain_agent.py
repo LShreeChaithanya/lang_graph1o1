@@ -22,14 +22,14 @@ tools = [search_tool, get_current_date]
 agent = initialize_agent(
     tools=tools,
     llm=llm,
-    agent="zero-shot-react-description", #Zero-Shot Means it will not use any previous context, it will only use the description of the tool.
+    agent=None , #Zero-Shot Means it will not use any previous context, it will only use the description of the tool.
     verbose=True,
 )
 
 '''The LLM basically streams the data into the tools, as soon as the parameter AKA the data fro the LLM is passed to the tool, the control 
 i.e, execution is passed to the langchain it then runs the tool, returns the result, then the flow again shifts to the LLM.'''
 
-agent.invoke("Tell me what is today's date and whats the date from 7 days from now")
+agent.invoke({"input":"Write a tweet about the latest AI trends"})
 
 '''ReACT Agent Prompt: 
 Answer the following questions as best you can. You have access to the following tools:
